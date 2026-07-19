@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อภิชัย ทาตะนาม — พอร์ตโฟลิโอผลงาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="site-header">
+    <a class="brand" href="#/" data-nav="home">การเตรียมความพร้อมและพัฒนาอย่างเข้มของครูผู้ช่วย</a>
+    <nav class="site-nav">
+      <a href="#/" data-nav="home">หน้าแรก</a>
+      <a href="#/about" data-nav="about">ประวัติ</a>
+      <a href="#/portfolio" data-nav="portfolio">ผลงาน</a>
+      <a href="#/work" data-nav="work">ภาพการปฏิบัติงาน</a>
+    </nav>
+  </header>
+
+  <!-- HOME -->
+  <main id="page-home" class="page-section">
+    <section class="hero">
+      <div class="hero-slides" id="hero-slides"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow eyebrow-light">ครูผู้ช่วย · วิชาเอกคณิตศาสตร์</p>
+        <h1 class="hero-title">งานที่ตั้งใจทำ<br>เพื่อการเรียนรู้ที่ดีขึ้น</h1>
+        <p class="hero-desc">รวมผลงาน โครงการ และประสบการณ์ทำงานด้านการศึกษา <br>การเตรียมความพร้อมและพัฒนาอย่างเข้ม ครูอภิชัย ทาตะนาม<br>โรงเรียนบางขุนเทียนศึกษา สำนักงานเขตบางขุนเทียน</p>
+        <div class="hero-buttons">
+          <a href="#/portfolio" class="btn btn-solid">ดูผลงานทั้งหมด</a>
+          <a href="#/about" class="btn btn-outline">เกี่ยวกับฉัน</a>
+        </div>
+        <div class="hero-buttons hero-buttons-secondary">
+          <a href="#/work" class="btn btn-outline">ภาพการปฏิบัติงาน</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap featured-wrap">
+      <div class="section-head">
+        <h2 class="h2">ผลงานเด่น</h2>
+        <a href="#/portfolio" class="link-arrow">ดูทั้งหมด →</a>
+      </div>
+      <div class="grid grid-3" id="featured-grid"></div>
+    </section>
+  </main>
+
+  <!-- PORTFOLIO -->
+  <main id="page-portfolio" class="page-section" hidden>
+    <section class="section-wrap intro-wrap">
+      <p class="eyebrow">ผลงาน</p>
+      <h1 class="h1">โครงการและผลงานทั้งหมด</h1>
+      <p class="intro-desc">ตัวอย่างผลงานด้านการศึกษา พร้อมรายละเอียดสำหรับการประเมิน</p>
+    </section>
+    <section class="section-wrap">
+      <div class="grid grid-2" id="projects-grid"></div>
+    </section>
+    <section class="section-wrap certs-wrap">
+      <h2 class="h2">เกียรติบัตร</h2>
+      <div class="grid grid-3" id="certificates-grid"></div>
+    </section>
+  </main>
+
+  <!-- WORK PHOTOS -->
+  <main id="page-work" class="page-section" hidden>
+    <section class="section-wrap intro-wrap">
+      <p class="eyebrow">ภาพการปฏิบัติงาน</p>
+      <h1 class="h1">บรรยากาศการทำงานจริง</h1>
+      <p class="intro-desc">ภาพกิจกรรมการสอนและการปฏิบัติงานในโรงเรียน</p>
+    </section>
+    <section class="section-wrap">
+      <div class="masonry" id="work-photos"></div>
+    </section>
+  </main>
+
+  <!-- ABOUT -->
+  <main id="page-about" class="page-section" hidden>
+    <section class="about-wrap">
+      <img src="images/LINE_ALBUM_12668_250720_5.jpg" alt="รูปโปรไฟล์" class="profile-photo">
+      <div>
+        <p class="eyebrow">เกี่ยวกับฉัน</p>
+        <h1 class="h1 about-name">อภิชัย ทาตะนาม</h1>
+        <p class="about-lead">ครูผู้ช่วย โรงเรียนบางขุนเทียนศึกษา สำนักงานเขตบางขุนเทียน กรุงเทพมหานคร วิชาเอกคณิตศาสตร์ อายุ 25 ปี</p>
+        <p class="about-meta">วัน/เดือน/ปีเกิด 31 พฤษภาคม 2544<br>วันบรรจุเข้ารับราชการ 23 กรกฎาคม 2567<br>สถานศึกษา โรงเรียนบางขุนเทียนศึกษา</p>
+      </div>
+    </section>
+
+    <section class="section-wrap-1000">
+      <h2 class="h2">ประวัติการศึกษา</h2>
+      <div class="rows-col" id="education-list"></div>
+    </section>
+
+    <section class="section-wrap-1000">
+      <h2 class="h2">ใบประกอบวิชาชีพ</h2>
+      <div class="grid grid-2" id="licenses-grid"></div>
+    </section>
+
+    <section class="section-wrap-1000">
+      <h2 class="h2">ทักษะ</h2>
+      <div class="pill-wrap" id="skills-list"></div>
+    </section>
+
+    <section class="section-wrap-1000">
+      <h2 class="h2">ภาระงานที่ได้รับมอบหมาย</h2>
+      <div class="duties-col" id="duties-list"></div>
+    </section>
+
+    <section class="section-wrap-1000 timeline-wrap">
+      <h2 class="h2">ประสบการณ์การทำงาน</h2>
+      <div class="rows-col" id="timeline-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 อภิชัย ทาตะนาม</span>
+    <span>จัดทำเพื่อการนำเสนอผลงาน</span>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
