@@ -583,13 +583,22 @@
     var wrap = document.getElementById('timesTable');
     wrap.innerHTML = '';
     var icon = TABLE_EMOJI[currentTable] || '⚪';
+    var oneGroup = icon.repeat(currentTable);
     for(var i=1;i<=12;i++){
       var f = document.createElement('div');
       f.className = 'fact';
 
       var icons = document.createElement('div');
       icons.className = 'fact-icons';
-      icons.textContent = icon.repeat(Math.min(i, 12));
+      if(currentTable*i <= 24){
+        // small enough to show every group in full
+        var lines = [];
+        for(var g=0; g<i; g++) lines.push(oneGroup);
+        icons.textContent = lines.join(' ');
+      } else {
+        // too many to draw: show one group and how many times it repeats
+        icons.textContent = oneGroup + '  × ' + i;
+      }
       f.appendChild(icons);
 
       var text = document.createElement('div');
