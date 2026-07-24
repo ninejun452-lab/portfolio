@@ -262,6 +262,62 @@
     word-break:break-all;
   }
 
+  /* word problems */
+  .problem-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:18px;
+  }
+  .problem-card{
+    background:#f8f7ff;
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .problem-head{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .problem-icon{
+    font-size:26px;
+    flex:none;
+    line-height:1.4;
+  }
+  .problem-text{
+    font-size:16px;
+    flex:1;
+  }
+  .problem-toggle{
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    color:var(--purple-dark);
+    background:#eee9ff;
+    border:none;
+    border-radius:999px;
+    padding:8px 16px;
+    margin-top:12px;
+    cursor:pointer;
+  }
+  .problem-toggle:hover{background:#e0daff;}
+  .problem-solution{
+    display:none;
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed #d8d2f5;
+    font-size:15px;
+  }
+  .problem-solution .sol-steps{
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .problem-solution .sol-answer{
+    font-weight:700;
+    color:var(--green);
+  }
+  .problem-card.open .problem-solution{ display:block; }
+
   /* quiz */
   #quizArea .q-progress{
     font-size:14px;
@@ -448,7 +504,14 @@
     <div id="timesTable"></div>
   </section>
 
-  <!-- 4. Quiz -->
+  <!-- 5. Word problems -->
+  <section class="card">
+    <h2><span class="badge">5</span> โจทย์ปัญหาการคูณ</h2>
+    <p>ลองอ่านโจทย์แล้วคิดหาคำตอบด้วยตัวเองก่อน จากนั้นกดดูเฉลยเพื่อตรวจคำตอบ</p>
+    <div class="problem-list" id="problemList"></div>
+  </section>
+
+  <!-- 6. Quiz -->
   <section class="card" id="quizCard">
     <h2><span class="badge">✓</span> แบบทดสอบท้ายบท 10 ข้อ</h2>
 
@@ -610,7 +673,74 @@
   }
   renderTable();
 
-  /* ---------- 4. Quiz ---------- */
+  /* ---------- 5. Word problems ---------- */
+  var PROBLEMS = [
+    {
+      icon:'🚗',
+      text:'ในลานจอดรถมีรถยนต์จอดอยู่ 6 คัน แต่ละคันมีล้อ 4 ล้อ รวมแล้วมีล้อรถทั้งหมดกี่ล้อ',
+      steps:'จำนวนรถ 6 คัน × ล้อคันละ 4 ล้อ',
+      a:6, b:4
+    },
+    {
+      icon:'📦',
+      text:'ครูมีกล่องดินสอ 5 กล่อง แต่ละกล่องมีดินสอ 8 แท่ง ครูมีดินสอทั้งหมดกี่แท่ง',
+      steps:'จำนวนกล่อง 5 กล่อง × ดินสอกล่องละ 8 แท่ง',
+      a:5, b:8
+    },
+    {
+      icon:'🐔',
+      text:'ในเล้ามีไก่ 7 ตัว แต่ละตัวออกไข่วันละ 2 ฟอง ถ้าไก่ทุกตัวออกไข่ครบ จะได้ไข่ทั้งหมดกี่ฟอง',
+      steps:'จำนวนไก่ 7 ตัว × ไข่ตัวละ 2 ฟอง',
+      a:7, b:2
+    },
+    {
+      icon:'🎫',
+      text:'นักเรียน 9 คน ซื้อบัตรเข้าชมงานคนละ 3 ใบ นักเรียนกลุ่มนี้ซื้อบัตรทั้งหมดกี่ใบ',
+      steps:'จำนวนนักเรียน 9 คน × บัตรคนละ 3 ใบ',
+      a:9, b:3
+    },
+    {
+      icon:'🍬',
+      text:'แม่ค้าแบ่งลูกอมใส่ถุง ถุงละ 6 เม็ด ทำทั้งหมด 4 ถุง แม่ค้ามีลูกอมทั้งหมดกี่เม็ด',
+      steps:'จำนวนถุง 4 ถุง × ลูกอมถุงละ 6 เม็ด',
+      a:4, b:6
+    }
+  ];
+  function renderProblems(){
+    var wrap = document.getElementById('problemList');
+    wrap.innerHTML = '';
+    PROBLEMS.forEach(function(p, idx){
+      var card = document.createElement('div');
+      card.className = 'problem-card';
+
+      var head = document.createElement('div');
+      head.className = 'problem-head';
+      head.innerHTML = '<span class="problem-icon">'+p.icon+'</span>' +
+        '<span class="problem-text">ข้อ '+(idx+1)+'. '+p.text+'</span>';
+      card.appendChild(head);
+
+      var toggle = document.createElement('button');
+      toggle.className = 'problem-toggle';
+      toggle.textContent = 'ดูเฉลย';
+      toggle.addEventListener('click', function(){
+        var isOpen = card.classList.toggle('open');
+        toggle.textContent = isOpen ? 'ซ่อนเฉลย' : 'ดูเฉลย';
+      });
+      card.appendChild(toggle);
+
+      var solution = document.createElement('div');
+      solution.className = 'problem-solution';
+      solution.innerHTML =
+        '<div class="sol-steps">วิธีคิด: '+p.steps+' คือ '+p.a+' × '+p.b+'</div>' +
+        '<div class="sol-answer">คำตอบ: '+p.a+' × '+p.b+' = '+(p.a*p.b)+'</div>';
+      card.appendChild(solution);
+
+      wrap.appendChild(card);
+    });
+  }
+  renderProblems();
+
+  /* ---------- 6. Quiz ---------- */
   var TOTAL_Q = 10;
   var questions = [];
   var qIndex = 0;
