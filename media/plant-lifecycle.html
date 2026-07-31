@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วัฏจักรชีวิตของพืชดอก — สื่อการสอน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6faf3;
+    --text:#213321;
+    --muted:#5a6b56;
+    --line:#d9e6cf;
+    --accent:#3f7a3a;
+    --accent-2:#e07a2c;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans Thai', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+  }
+  header.hero{
+    text-align:center;
+    padding:56px 20px 36px;
+    background:radial-gradient(circle at 50% 0%, #eaf5df 0%, var(--bg) 70%);
+  }
+  header.hero p.eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-size:13px;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 10px;
+  }
+  header.hero h1{
+    font-family:'Newsreader', serif;
+    font-weight:600;
+    font-size:clamp(28px,4vw,44px);
+    margin:0 0 14px;
+  }
+  header.hero p.sub{
+    max-width:620px;
+    margin:0 auto;
+    color:var(--muted);
+    font-size:15.5px;
+  }
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px;}
+
+  /* Circular cycle diagram */
+  .cycle{
+    position:relative;
+    width:min(560px,90vw);
+    aspect-ratio:1/1;
+    margin:40px auto 60px;
+  }
+  .cycle-center{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:34%;
+    aspect-ratio:1/1;
+    border-radius:50%;
+    background:var(--card);
+    border:2px dashed var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-weight:600;
+    font-size:15px;
+    color:var(--accent);
+    padding:10px;
+  }
+  .cycle-ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid var(--line);
+  }
+  .stage{
+    position:absolute;
+    width:118px;
+    text-align:center;
+    transform:translate(-50%,-50%);
+  }
+  .stage .bubble{
+    width:64px;height:64px;
+    margin:0 auto 8px;
+    border-radius:50%;
+    background:var(--card);
+    border:2px solid var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    box-shadow:0 4px 10px rgba(63,122,58,.12);
+  }
+  .stage .num{
+    position:absolute;
+    top:-4px;right:-4px;
+    background:var(--accent-2);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    width:20px;height:20px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage .label{
+    font-size:13.5px;
+    font-weight:600;
+  }
+  .arrow{
+    position:absolute;
+    font-size:20px;
+    color:var(--accent);
+    transform-origin:center;
+  }
+
+  /* position 6 stages around circle: angles 0,60,120,180,240,300 (start at top, going clockwise) */
+  .s1{ top:2%; left:50%; }
+  .s2{ top:21%; left:88%; }
+  .s3{ top:69%; left:88%; }
+  .s4{ top:98%; left:50%; }
+  .s5{ top:69%; left:12%; }
+  .s6{ top:21%; left:12%; }
+
+  /* Stage detail cards */
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+    margin-top:20px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px;
+    position:relative;
+  }
+  .card .card-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--accent);
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .card h3{
+    margin:0 0 6px;
+    font-size:16.5px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .card p{
+    margin:0;
+    font-size:14px;
+    color:var(--muted);
+  }
+
+  section{margin-top:56px;}
+  h2.section-title{
+    font-family:'Newsreader', serif;
+    font-size:24px;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  p.section-desc{
+    color:var(--muted);
+    font-size:14.5px;
+    margin:0 0 22px;
+  }
+
+  .diagram-flow{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 18px;
+  }
+  .flow-node{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    width:118px;
+    text-align:center;
+  }
+  .flow-node .bubble{
+    width:60px;height:60px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;
+    margin-bottom:6px;
+  }
+  .flow-node span{font-size:13px;font-weight:600;}
+  .flow-arrow{font-size:22px;color:var(--accent-2);font-weight:700;}
+
+  .parts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+  }
+  .part{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .part h4{margin:0 0 4px;font-size:15px;display:flex;gap:8px;align-items:center;}
+  .part p{margin:0;font-size:13.5px;color:var(--muted);}
+
+  .quiz{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+  }
+  .quiz ol{margin:0;padding-left:20px;}
+  .quiz li{margin-bottom:14px;font-size:14.5px;}
+  .quiz .answer{
+    margin-top:6px;
+    display:inline-block;
+    font-size:13px;
+    color:var(--accent);
+    cursor:pointer;
+    border-bottom:1px dashed var(--accent);
+  }
+  .quiz .reveal{
+    display:none;
+    margin-top:6px;
+    font-size:13.5px;
+    color:var(--muted);
+    background:var(--bg);
+    padding:8px 12px;
+    border-radius:8px;
+  }
+  .quiz .reveal.show{display:block;}
+
+  footer{
+    text-align:center;
+    padding:30px 20px 50px;
+    color:var(--muted);
+    font-size:13px;
+  }
+
+  @media(max-width:640px){
+    .cycle{width:96vw;height:96vw;margin-bottom:40px;}
+    .stage{width:92px;}
+    .stage .bubble{width:52px;height:52px;font-size:22px;}
+    .stage .label{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">สื่อการสอนวิทยาศาสตร์ · ระดับประถมศึกษา</p>
+  <h1>🌼 วัฏจักรชีวิตของพืชดอก</h1>
+  <p class="sub">แผนภาพและใบความรู้อธิบายขั้นตอนการเจริญเติบโตของพืชดอก ตั้งแต่เมล็ดจนเกิดเป็นต้นใหม่ เหมาะสำหรับใช้ประกอบการสอนในชั้นเรียน</p>
+</header>
+
+<div class="wrap">
+
+  <section id="cycle-section">
+    <h2 class="section-title">1. แผนภาพวัฏจักรชีวิต</h2>
+    <p class="section-desc">พืชดอกมีการเจริญเติบโตเป็นวงจรที่หมุนเวียนต่อเนื่องกัน 6 ระยะ</p>
+
+    <div class="cycle" id="cycle">
+      <div class="cycle-ring"></div>
+      <div class="cycle-center">วัฏจักรชีวิต<br>ของพืชดอก</div>
+
+      <div class="stage s1">
+        <div class="bubble">🌰<span class="num">1</span></div>
+        <div class="label">เมล็ด</div>
+      </div>
+      <div class="stage s2">
+        <div class="bubble">🌱<span class="num">2</span></div>
+        <div class="label">การงอก</div>
+      </div>
+      <div class="stage s3">
+        <div class="bubble">🌿<span class="num">3</span></div>
+        <div class="label">ต้นกล้าเติบโต</div>
+      </div>
+      <div class="stage s4">
+        <div class="bubble">🌸<span class="num">4</span></div>
+        <div class="label">ออกดอก</div>
+      </div>
+      <div class="stage s5">
+        <div class="bubble">🐝<span class="num">5</span></div>
+        <div class="label">ผสมเกสร</div>
+      </div>
+      <div class="stage s6">
+        <div class="bubble">🍎<span class="num">6</span></div>
+        <div class="label">เกิดผลและเมล็ดใหม่</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">2. อธิบายแต่ละระยะ</h2>
+    <p class="section-desc">รายละเอียดของแต่ละขั้นตอนในวัฏจักรชีวิต</p>
+    <div class="cards">
+      <div class="card">
+        <span class="card-num">1</span>
+        <h3>🌰 เมล็ด (Seed)</h3>
+        <p>เมล็ดพืชมีเปลือกหุ้มป้องกันต้นอ่อนและอาหารสะสมภายใน เมื่ออยู่ในสภาพแวดล้อมที่เหมาะสม (น้ำ อากาศ อุณหภูมิ) จะเริ่มงอก</p>
+      </div>
+      <div class="card">
+        <span class="card-num">2</span>
+        <h3>🌱 การงอก (Germination)</h3>
+        <p>เมล็ดดูดน้ำจนพองตัว เปลือกแตก รากอ่อนแทงลงดินก่อน ตามด้วยลำต้นอ่อนที่ชูใบเลี้ยงขึ้นเหนือดิน</p>
+      </div>
+      <div class="card">
+        <span class="card-num">3</span>
+        <h3>🌿 ต้นกล้าเจริญเติบโต (Growth)</h3>
+        <p>ต้นกล้าสร้างใบจริงเพื่อสังเคราะห์แสง ราก ลำต้น และใบเจริญเติบโตขึ้นเรื่อย ๆ จนกลายเป็นต้นโตเต็มวัย</p>
+      </div>
+      <div class="card">
+        <span class="card-num">4</span>
+        <h3>🌸 การออกดอก (Flowering)</h3>
+        <p>เมื่อพืชเจริญเติบโตเต็มที่จะสร้างดอกซึ่งมีเกสรตัวผู้และเกสรตัวเมียเป็นอวัยวะสืบพันธุ์</p>
+      </div>
+      <div class="card">
+        <span class="card-num">5</span>
+        <h3>🐝 การผสมเกสร (Pollination &amp; Fertilization)</h3>
+        <p>ละอองเรณูจากเกสรตัวผู้ไปตกบนยอดเกสรตัวเมีย (โดยลม แมลง หรือสัตว์อื่น) เกิดการปฏิสนธิภายในรังไข่</p>
+      </div>
+      <div class="card">
+        <span class="card-num">6</span>
+        <h3>🍎 การเกิดผลและเมล็ดใหม่ (Fruit &amp; Seed)</h3>
+        <p>หลังปฏิสนธิ รังไข่เจริญเป็นผล และออวุลเจริญเป็นเมล็ดใหม่ เมล็ดจะแพร่กระจายไปเริ่มวัฏจักรใหม่อีกครั้ง</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">3. ลำดับขั้นแบบเส้นตรง (สำหรับสรุปบนกระดาน)</h2>
+    <p class="section-desc">ใช้แสดงลำดับก่อน-หลังของวัฏจักร เหมาะสำหรับติดบนกระดานหรือพิมพ์แจกนักเรียน</p>
+    <div class="diagram-flow">
+      <div class="flow-node"><div class="bubble">🌰</div><span>เมล็ด</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="bubble">🌱</div><span>งอก</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="bubble">🌿</div><span>ต้นกล้า</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="bubble">🌸</div><span>ออกดอก</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="bubble">🐝</div><span>ผสมเกสร</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-node"><div class="bubble">🍎</div><span>เกิดผล/เมล็ด</span></div>
+      <div class="flow-arrow">↺</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">4. ส่วนประกอบของดอกที่เกี่ยวข้องกับการสืบพันธุ์</h2>
+    <p class="section-desc">ความรู้เสริมเพื่อเชื่อมโยงกับขั้นตอนการออกดอกและผสมเกสร</p>
+    <div class="parts-grid">
+      <div class="part"><h4>🌼 กลีบดอก</h4><p>ดึงดูดแมลงให้มาช่วยผสมเกสร</p></div>
+      <div class="part"><h4>♂️ เกสรตัวผู้</h4><p>สร้างละอองเรณูซึ่งมีเซลล์สืบพันธุ์เพศผู้</p></div>
+      <div class="part"><h4>♀️ เกสรตัวเมีย</h4><p>ประกอบด้วยยอดเกสร ก้านเกสร และรังไข่ที่มีออวุล</p></div>
+      <div class="part"><h4>🥚 รังไข่ (Ovary)</h4><p>หลังปฏิสนธิจะเจริญไปเป็นผล</p></div>
+      <div class="part"><h4>🌰 ออวุล (Ovule)</h4><p>หลังปฏิสนธิจะเจริญไปเป็นเมล็ด</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">5. คำถามทบทวน</h2>
+    <p class="section-desc">คลิกที่ "เฉลย" เพื่อตรวจคำตอบ</p>
+    <div class="quiz">
+      <ol>
+        <li>
+          พืชดอกเริ่มต้นวัฏจักรชีวิตจากส่วนใด?
+          <div><span class="answer" onclick="this.nextElementSibling.classList.toggle('show')">เฉลย</span>
+          <div class="reveal">เริ่มจาก "เมล็ด" ที่มีสภาพแวดล้อมเหมาะสมแล้วจึงงอกเป็นต้นใหม่</div></div>
+        </li>
+        <li>
+          ส่วนใดของดอกที่จะเจริญไปเป็น "ผล" หลังการปฏิสนธิ?
+          <div><span class="answer" onclick="this.nextElementSibling.classList.toggle('show')">เฉลย</span>
+          <div class="reveal">รังไข่ (Ovary) จะเจริญไปเป็นผล ส่วนออวุลจะเจริญไปเป็นเมล็ด</div></div>
+        </li>
+        <li>
+          เพราะเหตุใดแมลง เช่น ผึ้ง จึงมีบทบาทสำคัญต่อวัฏจักรชีวิตของพืชดอก?
+          <div><span class="answer" onclick="this.nextElementSibling.classList.toggle('show')">เฉลย</span>
+          <div class="reveal">แมลงช่วยพาละอองเรณูจากเกสรตัวผู้ไปตกบนเกสรตัวเมีย ทำให้เกิดการผสมเกสรและปฏิสนธิ</div></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</div>
+
+<footer>สื่อการสอน · วัฏจักรชีวิตของพืชดอก</footer>
+
+</body>
+</html>
