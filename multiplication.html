@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เรียนรู้การคูณ ป.2 — สื่อการสอนพร้อมแบบทดสอบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#6c5ce7;
+    --purple-dark:#4834d4;
+    --orange:#ff9f43;
+    --green:#20bf6b;
+    --red:#eb3b5a;
+    --bg:#f7f6fd;
+    --card:#ffffff;
+    --ink:#2d2d3a;
+    --muted:#6b6b7b;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Kanit', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:inherit;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+
+  header.top{
+    background:linear-gradient(135deg,var(--purple),var(--purple-dark));
+    color:#fff;
+    padding:48px 0 64px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-icons{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    font-size:30px;
+    margin-bottom:18px;
+    opacity:.95;
+  }
+  .hero-icons span{ display:inline-block; }
+  header.top .eyebrow{
+    display:inline-block;
+    background:rgba(255,255,255,.18);
+    padding:6px 16px;
+    border-radius:999px;
+    font-size:14px;
+    margin-bottom:16px;
+  }
+  header.top h1{
+    font-size:clamp(28px,5vw,42px);
+    margin:0 0 12px;
+    font-weight:700;
+  }
+  header.top p{
+    max-width:560px;
+    margin:0 auto;
+    opacity:.92;
+    font-size:17px;
+  }
+
+  main{margin-top:-36px;}
+
+  section.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:32px;
+    margin-bottom:28px;
+    box-shadow:0 10px 30px rgba(60,40,140,.08);
+  }
+  section.card h2{
+    font-size:24px;
+    margin-top:0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;height:34px;
+    border-radius:10px;
+    background:var(--purple);
+    color:#fff;
+    font-size:16px;
+    flex:none;
+  }
+
+  /* concept explanation */
+  .concept-example{
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px;
+    align-items:center;
+    margin-top:16px;
+  }
+  .concept-groups{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .group-box{
+    background:#f1efff;
+    border:2px dashed var(--purple);
+    border-radius:12px;
+    padding:10px 12px;
+    font-size:26px;
+    line-height:1;
+    display:flex;
+    gap:4px;
+  }
+  .concept-eq{
+    font-size:20px;
+    font-weight:600;
+    color:var(--purple-dark);
+  }
+  .concept-note{
+    background:#fff7e8;
+    border-left:4px solid var(--orange);
+    padding:12px 16px;
+    border-radius:8px;
+    font-size:15px;
+    margin-top:18px;
+  }
+
+  /* picture gallery */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:16px;
+    margin-top:18px;
+  }
+  .gallery-card{
+    border-radius:14px;
+    padding:18px 16px 16px;
+    text-align:center;
+    color:#3a2e00;
+  }
+  .gallery-card .gallery-label{
+    font-size:14px;
+    font-weight:600;
+    opacity:.8;
+    margin-bottom:10px;
+  }
+  .gallery-card .gallery-rows{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .gallery-card .gallery-row{
+    font-size:22px;
+    letter-spacing:3px;
+    line-height:1;
+  }
+  .gallery-card .gallery-eq{
+    font-size:17px;
+    font-weight:700;
+  }
+
+  /* visualizer */
+  .viz-controls{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin:18px 0;
+  }
+  .viz-controls label{
+    font-size:15px;
+    font-weight:500;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .viz-controls select{
+    font-family:inherit;
+    font-size:18px;
+    padding:8px 12px;
+    border-radius:10px;
+    border:2px solid #e2def9;
+    background:#fff;
+    color:var(--ink);
+  }
+  .viz-eq{
+    font-size:22px;
+    font-weight:700;
+    color:var(--purple-dark);
+    margin-left:auto;
+  }
+  #vizGrid{
+    display:grid;
+    gap:6px;
+    margin-top:20px;
+    padding:18px;
+    background:#f8f7ff;
+    border-radius:14px;
+    justify-content:start;
+  }
+  .viz-dot{
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--purple);
+  }
+  .viz-row-label, .viz-col-label{
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* times table */
+  .table-select{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin:14px 0 20px;
+  }
+  .table-select button{
+    font-family:inherit;
+    border:2px solid #e2def9;
+    background:#fff;
+    color:var(--ink);
+    border-radius:10px;
+    padding:8px 14px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .table-select button.active{
+    background:var(--purple);
+    color:#fff;
+    border-color:var(--purple);
+  }
+  #timesTable{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:10px;
+  }
+  .fact{
+    background:#f8f7ff;
+    border-radius:10px;
+    padding:10px 14px 12px;
+    font-size:16px;
+    text-align:center;
+  }
+  .fact-icons{
+    font-size:15px;
+    letter-spacing:2px;
+    line-height:1.3;
+    margin-bottom:6px;
+    min-height:20px;
+    word-break:break-all;
+  }
+
+  /* word problems */
+  .problem-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-top:18px;
+  }
+  .problem-card{
+    background:#f8f7ff;
+    border-radius:14px;
+    padding:18px 20px;
+  }
+  .problem-head{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .problem-icon{
+    font-size:26px;
+    flex:none;
+    line-height:1.4;
+  }
+  .problem-text{
+    font-size:16px;
+    flex:1;
+  }
+  .problem-toggle{
+    font-family:inherit;
+    font-size:14px;
+    font-weight:600;
+    color:var(--purple-dark);
+    background:#eee9ff;
+    border:none;
+    border-radius:999px;
+    padding:8px 16px;
+    margin-top:12px;
+    cursor:pointer;
+  }
+  .problem-toggle:hover{background:#e0daff;}
+  .problem-solution{
+    display:none;
+    margin-top:12px;
+    padding-top:12px;
+    border-top:1px dashed #d8d2f5;
+    font-size:15px;
+  }
+  .problem-solution .sol-steps{
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .problem-solution .sol-answer{
+    font-weight:700;
+    color:var(--green);
+  }
+  .problem-card.open .problem-solution{ display:block; }
+
+  /* quiz */
+  #quizArea .q-progress{
+    font-size:14px;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  .progress-bar{
+    height:8px;
+    background:#eee9ff;
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .progress-bar > div{
+    height:100%;
+    background:var(--green);
+    width:0%;
+    transition:width .3s;
+  }
+  .q-text{
+    font-size:26px;
+    font-weight:700;
+    color:var(--purple-dark);
+    margin-bottom:18px;
+  }
+  .q-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+  .q-options button{
+    font-family:inherit;
+    font-size:19px;
+    padding:16px;
+    border-radius:12px;
+    border:2px solid #e2def9;
+    background:#fff;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .q-options button:hover:not(:disabled){
+    border-color:var(--purple);
+    background:#f4f2ff;
+  }
+  .q-options button.correct{
+    background:#e5f9ee;
+    border-color:var(--green);
+    color:#1a7a45;
+  }
+  .q-options button.wrong{
+    background:#fdeaee;
+    border-color:var(--red);
+    color:#b0223b;
+  }
+  .q-options button:disabled{cursor:default;}
+  #startBtn, #restartBtn, #nextBtn{
+    font-family:inherit;
+    font-size:17px;
+    font-weight:600;
+    padding:12px 28px;
+    border-radius:999px;
+    border:none;
+    background:var(--purple);
+    color:#fff;
+    cursor:pointer;
+    margin-top:10px;
+  }
+  #startBtn:hover, #restartBtn:hover, #nextBtn:hover{background:var(--purple-dark);}
+  #nextBtn{display:none;}
+  .quiz-intro, .quiz-result{text-align:center;}
+  .score-circle{
+    width:150px;height:150px;
+    border-radius:50%;
+    background:conic-gradient(var(--green) calc(var(--pct,0)*1%), #eee9ff 0);
+    display:flex;align-items:center;justify-content:center;
+    margin:16px auto;
+    position:relative;
+  }
+  .score-circle::after{
+    content:"";
+    position:absolute;
+    width:112px;height:112px;
+    border-radius:50%;
+    background:#fff;
+  }
+  .score-circle span{
+    position:relative;
+    font-size:28px;
+    font-weight:700;
+    color:var(--purple-dark);
+  }
+  .review-list{
+    text-align:left;
+    margin-top:24px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .review-item{
+    display:flex;
+    justify-content:space-between;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:15px;
+    background:#f8f7ff;
+  }
+  .review-item.wrong{background:#fdeaee;color:#b0223b;}
+  .review-item.right{background:#e5f9ee;color:#1a7a45;}
+
+  footer.site-footer{
+    text-align:center;
+    padding:30px 0 50px;
+    color:var(--muted);
+    font-size:14px;
+  }
+  footer.site-footer a{
+    color:var(--purple-dark);
+    text-decoration:none;
+    font-weight:600;
+  }
+
+  @media (max-width:520px){
+    .q-options{grid-template-columns:1fr;}
+    .viz-eq{margin-left:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="hero-icons"><span>🍎</span><span>⭐</span><span>🎈</span><span>🌸</span><span>🍪</span></div>
+  <span class="eyebrow">คณิตศาสตร์ ป.2</span>
+  <h1>มาเรียนรู้เรื่อง "การคูณ" กันเถอะ!</h1>
+  <p>เข้าใจการคูณผ่านภาพและตัวอย่างที่มองเห็นชัดเจน พร้อมแบบฝึกหัดสูตรคูณ และแบบทดสอบท้ายบท 10 ข้อ</p>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Concept -->
+  <section class="card">
+    <h2><span class="badge">1</span> การคูณคืออะไร</h2>
+    <p>การคูณ คือ การบวกจำนวนที่เท่ากันซ้ำ ๆ กันหลายครั้ง เช่น ถ้ามีของกลุ่มละเท่า ๆ กัน แทนที่จะบวกทีละกลุ่ม เราใช้การคูณแทนได้</p>
+
+    <div class="concept-example">
+      <div class="concept-groups" id="conceptGroups"></div>
+      <div class="concept-eq" id="conceptEq"></div>
+    </div>
+
+    <div class="concept-note">
+      🍎 ตัวอย่าง: มีแอปเปิล 3 ถุง ถุงละ 4 ผล เขียนเป็นการบวก คือ 4 + 4 + 4 = 12 และเขียนเป็นการคูณ คือ 3 × 4 = 12
+    </div>
+  </section>
+
+  <!-- 2. Picture gallery -->
+  <section class="card">
+    <h2><span class="badge">2</span> ตัวอย่างภาพประกอบการคูณ</h2>
+    <p>ลองสังเกตของแต่ละกลุ่มในภาพ แล้วนับดูว่ามีกี่กลุ่ม กลุ่มละกี่ชิ้น เพื่อเขียนเป็นประโยคการคูณ</p>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- 3. Visualizer -->
+  <section class="card">
+    <h2><span class="badge">3</span> ลองมองภาพการคูณด้วยตัวเอง</h2>
+    <p>เลือกจำนวนแถวและจำนวนหลัก แล้วดูว่าผลคูณคือเท่าไร (แถว × หลัก = จำนวนจุดทั้งหมด)</p>
+
+    <div class="viz-controls">
+      <label>จำนวนแถว
+        <select id="vizRows"></select>
+      </label>
+      <label>จำนวนหลัก
+        <select id="vizCols"></select>
+      </label>
+      <div class="viz-eq" id="vizEq"></div>
+    </div>
+
+    <div id="vizGrid"></div>
+  </section>
+
+  <!-- 3. Times table -->
+  <section class="card">
+    <h2><span class="badge">4</span> สูตรคูณแม่ต่าง ๆ</h2>
+    <p>เลือกแม่สูตรคูณที่ต้องการฝึกท่องจำ</p>
+    <div class="table-select" id="tableSelect"></div>
+    <div id="timesTable"></div>
+  </section>
+
+  <!-- 5. Word problems -->
+  <section class="card">
+    <h2><span class="badge">5</span> โจทย์ปัญหาการคูณ</h2>
+    <p>ลองอ่านโจทย์แล้วคิดหาคำตอบด้วยตัวเองก่อน จากนั้นกดดูเฉลยเพื่อตรวจคำตอบ</p>
+    <div class="problem-list" id="problemList"></div>
+  </section>
+
+  <!-- 6. Quiz -->
+  <section class="card" id="quizCard">
+    <h2><span class="badge">✓</span> แบบทดสอบท้ายบท 10 ข้อ</h2>
+
+    <div id="quizIntro" class="quiz-intro">
+      <p>ทดสอบความเข้าใจเรื่องการคูณด้วยโจทย์แบบสุ่ม 10 ข้อ เลือกคำตอบที่ถูกต้องจากตัวเลือก 4 ข้อ</p>
+      <button id="startBtn">เริ่มทำแบบทดสอบ</button>
+    </div>
+
+    <div id="quizArea" style="display:none;">
+      <div class="q-progress" id="qProgress"></div>
+      <div class="progress-bar"><div id="qProgressBar"></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-options" id="qOptions"></div>
+      <button id="nextBtn">ข้อถัดไป</button>
+    </div>
+
+    <div id="quizResult" class="quiz-result" style="display:none;"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">← กลับหน้าพอร์ตโฟลิโอ</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 1. Concept demo (repeated addition) ---------- */
+  function renderConcept(groups, perGroup){
+    var g = document.getElementById('conceptGroups');
+    g.innerHTML = '';
+    for(var i=0;i<groups;i++){
+      var box = document.createElement('div');
+      box.className = 'group-box';
+      box.textContent = '🍎'.repeat(perGroup);
+      g.appendChild(box);
+    }
+    document.getElementById('conceptEq').textContent =
+      groups + ' × ' + perGroup + ' = ' + (groups*perGroup);
+  }
+  renderConcept(3,4);
+
+  /* ---------- 2. Picture gallery ---------- */
+  var GALLERY = [
+    {emoji:'🍎', label:'แอปเปิล', groups:3, per:4, color:'#ffe3e3'},
+    {emoji:'⭐', label:'ดาว',     groups:4, per:3, color:'#fff3cf'},
+    {emoji:'🎈', label:'ลูกโป่ง', groups:2, per:6, color:'#e3f0ff'},
+    {emoji:'🌸', label:'ดอกไม้',  groups:5, per:2, color:'#ffe6f6'},
+    {emoji:'🍪', label:'คุกกี้',   groups:3, per:3, color:'#f2e6d8'},
+    {emoji:'🐟', label:'ปลา',    groups:2, per:5, color:'#e1f7f0'}
+  ];
+  function renderGallery(){
+    var grid = document.getElementById('galleryGrid');
+    grid.innerHTML = '';
+    GALLERY.forEach(function(item){
+      var card = document.createElement('div');
+      card.className = 'gallery-card';
+      card.style.background = item.color;
+
+      var label = document.createElement('div');
+      label.className = 'gallery-label';
+      label.textContent = item.label;
+      card.appendChild(label);
+
+      var rows = document.createElement('div');
+      rows.className = 'gallery-rows';
+      for(var r=0;r<item.groups;r++){
+        var row = document.createElement('div');
+        row.className = 'gallery-row';
+        row.textContent = item.emoji.repeat(item.per);
+        rows.appendChild(row);
+      }
+      card.appendChild(rows);
+
+      var eq = document.createElement('div');
+      eq.className = 'gallery-eq';
+      eq.textContent = item.groups + ' × ' + item.per + ' = ' + (item.groups*item.per);
+      card.appendChild(eq);
+
+      grid.appendChild(card);
+    });
+  }
+  renderGallery();
+
+  /* ---------- 3. Visualizer ---------- */
+  var rowsSel = document.getElementById('vizRows');
+  var colsSel = document.getElementById('vizCols');
+  for(var n=1;n<=9;n++){
+    rowsSel.innerHTML += '<option value="'+n+'">'+n+'</option>';
+    colsSel.innerHTML += '<option value="'+n+'">'+n+'</option>';
+  }
+  rowsSel.value = 4;
+  colsSel.value = 5;
+
+  function renderViz(){
+    var r = parseInt(rowsSel.value,10);
+    var c = parseInt(colsSel.value,10);
+    var grid = document.getElementById('vizGrid');
+    grid.style.gridTemplateColumns = 'repeat('+c+', 26px)';
+    grid.innerHTML = '';
+    for(var i=0;i<r*c;i++){
+      var dot = document.createElement('div');
+      dot.className = 'viz-dot';
+      grid.appendChild(dot);
+    }
+    document.getElementById('vizEq').textContent = r + ' × ' + c + ' = ' + (r*c);
+  }
+  rowsSel.addEventListener('change', renderViz);
+  colsSel.addEventListener('change', renderViz);
+  renderViz();
+
+  /* ---------- 4. Times table ---------- */
+  var TABLE_EMOJI = {1:'🔵',2:'🍊',3:'🍇',4:'🌼',5:'🍓',6:'🐝',7:'🦋',8:'🍀',9:'🎀'};
+  var tableSelect = document.getElementById('tableSelect');
+  var currentTable = 2;
+  for(var t=1;t<=9;t++){
+    var btn = document.createElement('button');
+    btn.textContent = 'แม่ ' + t;
+    btn.dataset.n = t;
+    if(t===currentTable) btn.className='active';
+    btn.addEventListener('click', function(){
+      currentTable = parseInt(this.dataset.n,10);
+      Array.prototype.forEach.call(tableSelect.children,function(b){b.classList.remove('active');});
+      this.classList.add('active');
+      renderTable();
+    });
+    tableSelect.appendChild(btn);
+  }
+  function renderTable(){
+    var wrap = document.getElementById('timesTable');
+    wrap.innerHTML = '';
+    var icon = TABLE_EMOJI[currentTable] || '⚪';
+    var oneGroup = icon.repeat(currentTable);
+    for(var i=1;i<=12;i++){
+      var f = document.createElement('div');
+      f.className = 'fact';
+
+      var icons = document.createElement('div');
+      icons.className = 'fact-icons';
+      if(currentTable*i <= 24){
+        // small enough to show every group in full
+        var lines = [];
+        for(var g=0; g<i; g++) lines.push(oneGroup);
+        icons.textContent = lines.join(' ');
+      } else {
+        // too many to draw: show one group and how many times it repeats
+        icons.textContent = oneGroup + '  × ' + i;
+      }
+      f.appendChild(icons);
+
+      var text = document.createElement('div');
+      text.textContent = currentTable + ' × ' + i + ' = ' + (currentTable*i);
+      f.appendChild(text);
+
+      wrap.appendChild(f);
+    }
+  }
+  renderTable();
+
+  /* ---------- 5. Word problems ---------- */
+  var PROBLEMS = [
+    {
+      icon:'🚗',
+      text:'ในลานจอดรถมีรถยนต์จอดอยู่ 6 คัน แต่ละคันมีล้อ 4 ล้อ รวมแล้วมีล้อรถทั้งหมดกี่ล้อ',
+      steps:'จำนวนรถ 6 คัน × ล้อคันละ 4 ล้อ',
+      a:6, b:4
+    },
+    {
+      icon:'📦',
+      text:'ครูมีกล่องดินสอ 5 กล่อง แต่ละกล่องมีดินสอ 8 แท่ง ครูมีดินสอทั้งหมดกี่แท่ง',
+      steps:'จำนวนกล่อง 5 กล่อง × ดินสอกล่องละ 8 แท่ง',
+      a:5, b:8
+    },
+    {
+      icon:'🐔',
+      text:'ในเล้ามีไก่ 7 ตัว แต่ละตัวออกไข่วันละ 2 ฟอง ถ้าไก่ทุกตัวออกไข่ครบ จะได้ไข่ทั้งหมดกี่ฟอง',
+      steps:'จำนวนไก่ 7 ตัว × ไข่ตัวละ 2 ฟอง',
+      a:7, b:2
+    },
+    {
+      icon:'🎫',
+      text:'นักเรียน 9 คน ซื้อบัตรเข้าชมงานคนละ 3 ใบ นักเรียนกลุ่มนี้ซื้อบัตรทั้งหมดกี่ใบ',
+      steps:'จำนวนนักเรียน 9 คน × บัตรคนละ 3 ใบ',
+      a:9, b:3
+    },
+    {
+      icon:'🍬',
+      text:'แม่ค้าแบ่งลูกอมใส่ถุง ถุงละ 6 เม็ด ทำทั้งหมด 4 ถุง แม่ค้ามีลูกอมทั้งหมดกี่เม็ด',
+      steps:'จำนวนถุง 4 ถุง × ลูกอมถุงละ 6 เม็ด',
+      a:4, b:6
+    }
+  ];
+  function renderProblems(){
+    var wrap = document.getElementById('problemList');
+    wrap.innerHTML = '';
+    PROBLEMS.forEach(function(p, idx){
+      var card = document.createElement('div');
+      card.className = 'problem-card';
+
+      var head = document.createElement('div');
+      head.className = 'problem-head';
+      head.innerHTML = '<span class="problem-icon">'+p.icon+'</span>' +
+        '<span class="problem-text">ข้อ '+(idx+1)+'. '+p.text+'</span>';
+      card.appendChild(head);
+
+      var toggle = document.createElement('button');
+      toggle.className = 'problem-toggle';
+      toggle.textContent = 'ดูเฉลย';
+      toggle.addEventListener('click', function(){
+        var isOpen = card.classList.toggle('open');
+        toggle.textContent = isOpen ? 'ซ่อนเฉลย' : 'ดูเฉลย';
+      });
+      card.appendChild(toggle);
+
+      var solution = document.createElement('div');
+      solution.className = 'problem-solution';
+      solution.innerHTML =
+        '<div class="sol-steps">วิธีคิด: '+p.steps+' คือ '+p.a+' × '+p.b+'</div>' +
+        '<div class="sol-answer">คำตอบ: '+p.a+' × '+p.b+' = '+(p.a*p.b)+'</div>';
+      card.appendChild(solution);
+
+      wrap.appendChild(card);
+    });
+  }
+  renderProblems();
+
+  /* ---------- 6. Quiz ---------- */
+  var TOTAL_Q = 10;
+  var questions = [];
+  var qIndex = 0;
+  var score = 0;
+  var answers = [];
+  var answered = false;
+
+  function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+
+  function buildQuestions(){
+    questions = [];
+    var used = {};
+    while(questions.length < TOTAL_Q){
+      var a = randInt(1,9);
+      var b = randInt(1,9);
+      var key = a+'x'+b;
+      if(used[key]) continue;
+      used[key] = true;
+      var correct = a*b;
+      var opts = [correct];
+      while(opts.length < 4){
+        var delta = randInt(-6,6);
+        var wrong = correct + delta;
+        if(wrong <= 0 || wrong === correct || opts.indexOf(wrong) !== -1) continue;
+        opts.push(wrong);
+      }
+      // shuffle options
+      for(var i=opts.length-1;i>0;i--){
+        var j = Math.floor(Math.random()*(i+1));
+        var tmp = opts[i]; opts[i]=opts[j]; opts[j]=tmp;
+      }
+      questions.push({a:a,b:b,correct:correct,options:opts});
+    }
+  }
+
+  var quizIntro = document.getElementById('quizIntro');
+  var quizArea = document.getElementById('quizArea');
+  var quizResult = document.getElementById('quizResult');
+  var qText = document.getElementById('qText');
+  var qOptions = document.getElementById('qOptions');
+  var qProgress = document.getElementById('qProgress');
+  var qProgressBar = document.getElementById('qProgressBar');
+  var nextBtn = document.getElementById('nextBtn');
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    buildQuestions();
+    qIndex = 0;
+    score = 0;
+    answers = [];
+    quizIntro.style.display = 'none';
+    quizResult.style.display = 'none';
+    quizArea.style.display = 'block';
+    showQuestion();
+  });
+
+  function showQuestion(){
+    answered = false;
+    nextBtn.style.display = 'none';
+    var q = questions[qIndex];
+    qProgress.textContent = 'ข้อที่ ' + (qIndex+1) + ' จาก ' + TOTAL_Q + '  |  คะแนน ' + score;
+    qProgressBar.style.width = Math.round((qIndex/TOTAL_Q)*100) + '%';
+    qText.textContent = q.a + ' × ' + q.b + ' = ?';
+    qOptions.innerHTML = '';
+    q.options.forEach(function(opt){
+      var b = document.createElement('button');
+      b.textContent = opt;
+      b.addEventListener('click', function(){ selectAnswer(opt,b); });
+      qOptions.appendChild(b);
+    });
+  }
+
+  function selectAnswer(opt, btnEl){
+    if(answered) return;
+    answered = true;
+    var q = questions[qIndex];
+    var isCorrect = opt === q.correct;
+    if(isCorrect) score++;
+    answers.push({q:q, chosen:opt, correct:isCorrect});
+
+    Array.prototype.forEach.call(qOptions.children, function(b){
+      b.disabled = true;
+      if(parseInt(b.textContent,10) === q.correct) b.classList.add('correct');
+      else if(b === btnEl) b.classList.add('wrong');
+    });
+
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = (qIndex === TOTAL_Q-1) ? 'ดูผลคะแนน' : 'ข้อถัดไป';
+  }
+
+  nextBtn.addEventListener('click', function(){
+    qIndex++;
+    if(qIndex >= TOTAL_Q){
+      showResult();
+    } else {
+      showQuestion();
+    }
+  });
+
+  function showResult(){
+    quizArea.style.display = 'none';
+    quizResult.style.display = 'block';
+    var pct = Math.round((score/TOTAL_Q)*100);
+    var msg = pct >= 80 ? 'เก่งมาก! เข้าใจการคูณดีเยี่ยม 🎉'
+            : pct >= 50 ? 'ทำได้ดี ลองฝึกฝนเพิ่มอีกนิด 💪'
+            : 'ไม่เป็นไร ลองทบทวนสูตรคูณแล้วทำใหม่อีกครั้งนะ 🙂';
+
+    var reviewHtml = '<div class="review-list">' + answers.map(function(item, i){
+      var cls = item.correct ? 'right' : 'wrong';
+      var mark = item.correct ? '✓' : '✕';
+      return '<div class="review-item '+cls+'"><span>ข้อ '+(i+1)+': '+item.q.a+' × '+item.q.b+' = '+item.q.correct+'</span><span>'+mark+' (ตอบ '+item.chosen+')</span></div>';
+    }).join('') + '</div>';
+
+    quizResult.innerHTML =
+      '<h3>สรุปผลคะแนน</h3>' +
+      '<div class="score-circle" style="--pct:'+pct+'"><span>'+score+'/'+TOTAL_Q+'</span></div>' +
+      '<p>'+msg+'</p>' +
+      reviewHtml +
+      '<button id="restartBtn">ทำแบบทดสอบอีกครั้ง</button>';
+
+    document.getElementById('restartBtn').addEventListener('click', function(){
+      quizResult.style.display = 'none';
+      quizIntro.style.display = 'block';
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
